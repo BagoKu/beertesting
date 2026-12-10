@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ApiError, fetchBrewery } from '../api/breweries';
-import type { Brewery } from '../api/types';
+import { ApiError, beerImageUrl, fetchBeer } from '../api/beers';
+import type { Beer } from '../api/types';
 
-export function BreweryDetailPage() {
+export function BeerDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const [brewery, setBrewery] = useState<Brewery | null>(null);
+  const [beer, setBeer] = useState<Beer | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -14,15 +14,15 @@ export function BreweryDetailPage() {
     let ignore = false;
     setLoading(true);
     setError(null);
-    fetchBrewery(id)
+    fetchBeer(id)
       .then((data) => {
-        if (!ignore) setBrewery(data);
+        if (!ignore) setBeer(data);
       })
       .catch((err: unknown) => {
         if (ignore) return;
         setError(
           err instanceof ApiError && err.status === 404
-            ? 'Brasserie introuvable'
+            ? 'Bière introuvable'
             : err instanceof Error
               ? err.message
               : 'Erreur inconnue',
@@ -41,22 +41,26 @@ export function BreweryDetailPage() {
       <Link to="/">← Retour à la liste</Link>
       {loading && <p role="status">Chargement…</p>}
       {error && <p role="alert">{error}</p>}
-      {brewery && (
+      {beer && (
         <article>
-          <h1>{brewery.name}</h1>
-          <p>Type : {brewery.brewery_type}</p>
+          <h1>{beer.name}</h1>
           <p>
-            {[brewery.address_1, brewery.postal_code, brewery.city, brewery.state_province, brewery.country]
-              .filter(Boolean)
-              .join(', ')}
+            <em>{beer.tagline}</em>
           </p>
-          {brewery.phone && <p>Tél : {brewery.phone}</p>}
-          {brewery.website_url && (
-            <p>
-              <a href={brewery.website_url} target="_blank" rel="noreferrer">
-                Site web
-              </a>
-            </p>
+          {beerImageUrl(beer) && <img src={beerImageUrl(beer)!} alt={beer.name} height={160} />}
+          <p>
+            {beer.abv}% ABV{beer.ibu !== null && ` · ${beer.ibu} IBU`} · brassée en {beer.first_brewed}
+          </p>
+          <p>{beer.description}</p>
+          {beer.food_pairing.length > 0 && (
+            <>
+              <h2>Accords mets</h2>
+              <ul>
+                {beer.food_pairing.map((f) => (
+                  <li key={f}>{f}</li>
+                ))}
+              </ul>
+            </>
           )}
         </article>
       )}

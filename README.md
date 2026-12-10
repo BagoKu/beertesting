@@ -1,9 +1,9 @@
 # 🍺 Beer Finder — exercice d'entretien React
 
-Application React + TypeScript (Vite) de recherche de brasseries, branchée sur l'API publique
-[Open Brewery DB](https://www.openbrewerydb.org/) (gratuite, sans clé).
+Application React + TypeScript (Vite) de recherche de bières, branchée sur l'API publique
+[Open Beer DB](https://www.openbeerdb.org/) (gratuite, sans clé).
 
-> Open Brewery DB expose des **brasseries**, pas des bières. Les anciennes API de bières
+> Open Beer DB expose des **bières**, pas des bières. Les anciennes API de bières
 > gratuites (Punk API, etc.) ne sont plus fiables.
 
 ## Branches
@@ -16,7 +16,7 @@ Application React + TypeScript (Vite) de recherche de brasseries, branchée sur 
 | `exercice/bug-race-condition` | Corriger un bug de résultats obsolètes |
 | `exercice/custom-hook` | Extraire la logique de `App` dans un custom hook |
 | `exercice/ecrire-tests` | Écrire les tests de l'application |
-| `exercice/filtre-type` | Ajouter le filtre par type de brasserie |
+| `exercice/filtre-type` | Ajouter le filtre par type de bière |
 | `exercice/candidat-niveaux` | **Exercice à 3 niveaux à remettre au candidat** (pagination, recherche fiable, favoris), historique git sans solution |
 | `interviewer/niveaux` | Solution complète + `GRILLE.md` d'évaluation (**confidentiel**) |
 
@@ -36,14 +36,14 @@ npm run build
 
 ```
 src/
-  api/        client Open Brewery DB (fetch + AbortSignal)
-  hooks/      useDebounce, useBreweries, useBrewery
-  components/ SearchBar, BreweryList, BreweryCard, Pagination, BreweryDetail
+  api/        client Open Beer DB (fetch + AbortSignal)
+  hooks/      useDebounce, useBeers, useBeer
+  components/ SearchBar, BeerList, BeerCard, Pagination, BeerDetail
   test/       fixtures
 ```
 
 ## Notes API
 
-- `GET /v1/breweries?by_name=…&by_type=…&page=…&per_page=…`
-- `GET /v1/breweries/:id`
+- `GET /v1/beers?by_name=…&by_type=…&page=…&per_page=…`
+- `GET /v1/beers/:id`
 - Pas de total dans la réponse : `hasNextPage` = la page est pleine.

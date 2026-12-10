@@ -1,7 +1,7 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderApp } from './test/renderApp';
-import { jsonResponse, makeBrewery, makeBreweries } from './test/fixtures';
+import { jsonResponse, makeBeer, makeBeers } from './test/fixtures';
 
 const fetchMock = vi.fn();
 beforeEach(() => {
@@ -11,33 +11,33 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe('Palier 2 – page de détail', () => {
-  it('affiche le détail à l\'URL /breweries/:id', async () => {
+  it('affiche le détail à l\'URL /beers/:id', async () => {
     fetchMock.mockImplementation(async () =>
-      jsonResponse(makeBrewery(1, { name: 'La Brasserie', phone: '0320000000', website_url: 'https://exemple.fr' })),
+      jsonResponse(makeBeer(1, { name: 'La Bière', description: 'Une IPA tropicale', food_pairing: ['Tacos'] })),
     );
-    renderApp('/breweries/id-1');
-    expect(await screen.findByRole('heading', { name: 'La Brasserie' })).toBeInTheDocument();
-    expect(screen.getByText(/0320000000/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Site web' })).toHaveAttribute('href', 'https://exemple.fr');
-    expect(fetchMock.mock.calls[0][0]).toMatch(/\/id-1$/);
+    renderApp('/beers/1');
+    expect(await screen.findByRole('heading', { name: 'La Bière' })).toBeInTheDocument();
+    expect(screen.getByText('Une IPA tropicale')).toBeInTheDocument();
+    expect(screen.getByText('Tacos')).toBeInTheDocument();
+    expect(fetchMock.mock.calls[0][0]).toMatch(/\/beers\/1$/);
   });
 
   it('navigue de la liste vers le détail puis revient', async () => {
     fetchMock.mockImplementation(async (url: string) =>
-      url.endsWith('/id-2') ? jsonResponse(makeBrewery(2, { name: 'Détail 2' })) : jsonResponse(makeBreweries(3)),
+      url.endsWith('/beers/2') ? jsonResponse(makeBeer(2, { name: 'Détail 2' })) : jsonResponse(makeBeers(3)),
     );
     const user = userEvent.setup();
     renderApp('/');
-    await user.click(await screen.findByRole('link', { name: /Brewery 2/ }));
+    await user.click(await screen.findByRole('link', { name: /Beer 2/ }));
     expect(await screen.findByRole('heading', { name: 'Détail 2' })).toBeInTheDocument();
     await user.click(screen.getByRole('link', { name: /Retour à la liste/ }));
-    expect(await screen.findByText('Brewery 3')).toBeInTheDocument();
+    expect(await screen.findByText('Beer 3')).toBeInTheDocument();
   });
 
-  it('affiche « Brasserie introuvable » pour un id inconnu (404)', async () => {
+  it('affiche « Bière introuvable » pour un id inconnu (404)', async () => {
     fetchMock.mockImplementation(async () => jsonResponse({}, 404));
-    renderApp('/breweries/inconnu');
-    expect(await screen.findByRole('alert')).toHaveTextContent('Brasserie introuvable');
+    renderApp('/beers/999999');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Bière introuvable');
   });
 
   it('affiche une page 404 pour une route inconnue', () => {

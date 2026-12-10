@@ -1,6 +1,6 @@
 import { Link, Route, Routes } from 'react-router-dom';
-import { BreweryDetailPage } from './pages/BreweryDetailPage';
-import { BreweryListPage } from './pages/BreweryListPage';
+import { BeerDetailPage } from './pages/BeerDetailPage';
+import { BeerListPage } from './pages/BeerListPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 export default function App() {
@@ -11,8 +11,8 @@ export default function App() {
       </header>
       <main>
         <Routes>
-          <Route path="/" element={<BreweryListPage />} />
-          <Route path="/breweries/:id" element={<BreweryDetailPage />} />
+          <Route path="/" element={<BeerListPage />} />
+          <Route path="/beers/:id" element={<BeerDetailPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

@@ -1,18 +1,18 @@
 import { useEffect, useState } from 'react';
-import { fetchBreweries } from '../api/breweries';
-import type { Brewery } from '../api/types';
-import { BreweryListItem } from '../components/BreweryListItem';
+import { fetchBeers } from '../api/beers';
+import type { Beer } from '../api/types';
+import { BeerListItem } from '../components/BeerListItem';
 
-export function BreweryListPage() {
-  const [breweries, setBreweries] = useState<Brewery[]>([]);
+export function BeerListPage() {
+  const [beers, setBeers] = useState<Beer[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let ignore = false;
-    fetchBreweries()
+    fetchBeers()
       .then((data) => {
-        if (!ignore) setBreweries(data);
+        if (!ignore) setBeers(data);
       })
       .catch((err: unknown) => {
         if (!ignore) setError(err instanceof Error ? err.message : 'Erreur inconnue');
@@ -27,14 +27,14 @@ export function BreweryListPage() {
 
   if (loading) return <p role="status">Chargement…</p>;
   if (error) return <p role="alert">{error}</p>;
-  if (breweries.length === 0) return <p role="status">Aucune brasserie trouvée.</p>;
+  if (beers.length === 0) return <p role="status">Aucune bière trouvée.</p>;
 
   return (
     <section>
-      <h1>Brasseries</h1>
+      <h1>Bières</h1>
       <ul className="list">
-        {breweries.map((b) => (
-          <BreweryListItem key={b.id} brewery={b} />
+        {beers.map((b) => (
+          <BeerListItem key={b.id} beer={b} />
         ))}
       </ul>
     </section>

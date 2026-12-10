@@ -1,4 +1,4 @@
-# Grille d'évaluation intervieweur — Liste + détail de brasseries
+# Grille d'évaluation intervieweur — Liste + détail de bières
 
 ⚠️ **Confidentiel : ne jamais remettre au candidat.**
 Branche candidat : `exercice/candidat-liste` (un seul commit, sans solution). Cette branche contient la solution (`npm test` : 8 tests verts).
@@ -6,21 +6,21 @@ Remettre au candidat un **zip / fork de la seule branche candidat**, pas le dép
 
 ## Déroulé (≈ 45 min)
 
-Fourni au candidat : client API typé (`fetchBreweries`, `fetchBrewery`), routing (`/`, `/breweries/:id`, 404), composant `BreweryListItem` minimal, pages squelettes, tests par palier.
+Fourni au candidat : client API typé (`fetchBeers`, `fetchBeer`), routing (`/`, `/beers/:id`, 404), composant `BeerListItem` minimal, pages squelettes, tests par palier.
 
 ### Palier 1 — Afficher la liste (≈ 20 min) — `npm run test:p1`
-Solution : `src/pages/BreweryListPage.tsx`, `src/components/BreweryListItem.tsx`.
+Solution : `src/pages/BeerListPage.tsx`, `src/components/BeerListItem.tsx`.
 - ✔ `useEffect` avec tableau de dépendances `[]` (pas de boucle de fetch infinie).
-- ✔ Trois états gérés : chargement, erreur, liste vide ; `key={brewery.id}` (pas l'index).
-- ✔ Enrichit `BreweryListItem` (ville, pays, type) sans toucher à la logique de fetch.
+- ✔ Trois états gérés : chargement, erreur, liste vide ; `key={beer.id}` (pas l'index).
+- ✔ Enrichit `BeerListItem` (ville, pays, type) sans toucher à la logique de fetch.
 - ✔ Bonus : flag `ignore` / cleanup (StrictMode appelle l'effet deux fois en dev).
 - ✖ Alertes : `fetch` direct au lieu de la fonction fournie, `async` passé directement à `useEffect`, état `loading` jamais remis à false en cas d'erreur, `any`.
 - Relances : pourquoi `key` ? pourquoi un tableau de dépendances vide ? que se passe-t-il au démontage pendant le fetch ?
 
 ### Palier 2 — Page de détail (≈ 25 min) — `npm run test:p2`
-Solution : `src/pages/BreweryDetailPage.tsx`.
+Solution : `src/pages/BeerDetailPage.tsx`.
 - ✔ `useParams` pour lire l'id ; effet dépendant de `[id]` (navigation d'une fiche à l'autre).
-- ✔ Appelle `fetchBrewery`, gère chargement / erreur ; **404 distinguée** (`ApiError.status === 404` → « Brasserie introuvable »).
+- ✔ Appelle `fetchBeer`, gère chargement / erreur ; **404 distinguée** (`ApiError.status === 404` → « Bière introuvable »).
 - ✔ Lien retour (`Link`, pas `<a href>` qui rechargerait la page).
 - ✖ Alertes : `window.location`, `<a href>` pour naviguer, dupliquer le fetch de la liste, ne pas gérer l'id inconnu.
 - Relances : différence `Link` / `<a>` ? que fait `useParams` ? comment éviter de recharger la liste au retour (cache, React Query, état remonté) ?
