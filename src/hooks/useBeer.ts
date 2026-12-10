@@ -1,23 +1,23 @@
 import { useEffect, useState } from 'react';
-import { getBrewery } from '../api/breweries';
-import type { Brewery } from '../api/types';
+import { fetchBeer } from '../api/beers';
+import type { Beer } from '../api/types';
 
-export function useBrewery(id: string | null) {
-  const [brewery, setBrewery] = useState<Brewery | null>(null);
+export function useBeer(id: number | null) {
+  const [beer, setBeer] = useState<Beer | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!id) {
-      setBrewery(null);
+      setBeer(null);
       return;
     }
     const controller = new AbortController();
     setLoading(true);
     setError(null);
-    getBrewery(id, controller.signal)
+    fetchBeer(id, controller.signal)
       .then((b) => {
-        setBrewery(b);
+        setBeer(b);
         setLoading(false);
       })
       .catch((err: unknown) => {
@@ -28,5 +28,5 @@ export function useBrewery(id: string | null) {
     return () => controller.abort();
   }, [id]);
 
-  return { brewery, loading, error };
+  return { beer, loading, error };
 }
