@@ -17,7 +17,6 @@ Application React + TypeScript (Vite) de recherche de bières, branchée sur la
 | `interviewer/liste-detail` | Solution + `GRILLE.md` de l'exercice liste/détail (**confidentiel**) |
 | `exercice/candidat-niveaux` | **Exercice à 3 niveaux à remettre au candidat** (pagination, recherche fiable, favoris). Un seul commit, sans solution |
 | `interviewer/niveaux` | Solution + `GRILLE.md` de l'exercice à niveaux (**confidentiel**) |
-| `exercice/debounce`, `pagination`, `bug-race-condition`, `custom-hook`, `ecrire-tests`, `filtre-type` | Anciens exercices ciblés : **encore sur l'API de brasseries, à migrer** |
 
 Ne remettez jamais le dépôt entier à un candidat : donnez-lui un zip ou un fork de la seule branche candidat.
 
