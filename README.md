@@ -18,6 +18,8 @@ Application React + TypeScript (Vite) de recherche de brasseries, branchée sur 
 | `exercice/ecrire-tests` | Écrire les tests de l'application |
 | `exercice/filtre-type` | Ajouter le filtre par type de brasserie |
 | `exercice/candidat-niveaux` | **Exercice à 3 niveaux à remettre au candidat** (pagination, recherche fiable, favoris), historique git sans solution |
+| `exercice/candidat-liste` | **Exercice simple à remettre au candidat** : afficher la liste (API et routing fournis), puis la page de détail. Un seul commit, sans solution |
+| `interviewer/liste-detail` | Solution + `GRILLE.md` de l'exercice liste/détail (**confidentiel**) |
 | `interviewer/niveaux` | Solution complète + `GRILLE.md` d'évaluation (**confidentiel**) |
 
 Chaque branche `exercice/*` (hors `candidat-niveaux`) contient un `EXERCICE.md` (énoncé, critères d'évaluation) et un README minimal à donner au candidat.
