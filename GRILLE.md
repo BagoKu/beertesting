@@ -12,7 +12,7 @@ Fourni au candidat : client API typé (`fetchBeers`, `fetchBeer`), routing (`/`,
 Solution : `src/pages/BeerListPage.tsx`, `src/components/BeerListItem.tsx`.
 - ✔ `useEffect` avec tableau de dépendances `[]` (pas de boucle de fetch infinie).
 - ✔ Trois états gérés : chargement, erreur, liste vide ; `key={beer.id}` (pas l'index).
-- ✔ Enrichit `BeerListItem` (ville, pays, type) sans toucher à la logique de fetch.
+- ✔ Enrichit `BeerListItem` (tagline, ABV) sans toucher à la logique de fetch.
 - ✔ Bonus : flag `ignore` / cleanup (StrictMode appelle l'effet deux fois en dev).
 - ✖ Alertes : `fetch` direct au lieu de la fonction fournie, `async` passé directement à `useEffect`, état `loading` jamais remis à false en cas d'erreur, `any`.
 - Relances : pourquoi `key` ? pourquoi un tableau de dépendances vide ? que se passe-t-il au démontage pendant le fetch ?
