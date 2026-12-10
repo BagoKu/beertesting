@@ -2,7 +2,7 @@
 
 ⚠️ **Document confidentiel : ne jamais le remettre au candidat.**
 Branche candidat : `exercice/candidat-niveaux` (historique propre, sans solution).
-Cette branche (`interviewer/niveaux`) contient la solution complète et les tests : `npm test` doit passer (20 tests).
+Cette branche (`interviewer/niveaux`) contient la solution complète et les tests : `npm test` doit passer (21 tests).
 Remettre au candidat un **zip / fork de la seule branche candidat**, pas le dépôt entier (`main` et les autres branches contiennent des solutions).
 
 ## Profils visés
@@ -19,7 +19,7 @@ Solution : `src/components/Pagination.tsx`.
 - ✔ Composant contrôlé, aucun état interne, `type="button"`, `<nav aria-label>`.
 - ✔ `disabled` correct sur Précédent / Suivant.
 - ✖ Alerte : état dupliqué (`useState(page)` local), logique dans `App`.
-- Relance : l'API ne donne pas de total, comment sait-on qu'il y a une page suivante ? (`useBreweries` : page pleine.) Et si le dernier lot fait exactement `PER_PAGE` ?
+- Relance : l'API ne donne pas de total, comment sait-on qu'il y a une page suivante ? (`useBeers` : page pleine.) Et si le dernier lot fait exactement `PER_PAGE` ?
 
 ## Niveau 2 — Recherche fiable (25 min) — `npm run test:n2`
 
@@ -28,7 +28,7 @@ Solution : `src/components/Pagination.tsx`.
 - ✖ Alertes : pas de cleanup, `setTimeout` dans le corps du composant, debounce de l'état d'entrée lui-même (l'input devient laggy).
 - Relances : debounce vs throttle ? pourquoi le cleanup ? fake timers pour tester ?
 
-**2b. Race condition** — solution : `AbortController` dans `src/hooks/useBreweries.ts`.
+**2b. Race condition** — solution : `AbortController` dans `src/hooks/useBeers.ts`.
 - Cause attendue : les réponses arrivent dans le désordre, la dernière arrivée écrase l'état.
 - ✔ `AbortController` + cleanup, ignorer `AbortError` dans le `catch`. ✔ Flag `ignore` accepté.
 - ✖ Alertes : ajouter un `setTimeout` « pour être sûr », corriger côté UI (désactiver l'input).
@@ -37,7 +37,7 @@ Solution : `src/components/Pagination.tsx`.
 
 ## Niveau 3 — Favoris (30 min) — `npm run test:n3`
 
-Solution : `useLocalStorage`, `useFavorites`, `BreweryCard`, `BreweryList`, `App`.
+Solution : `useLocalStorage`, `useFavorites`, `BeerCard`, `BeerList`, `App`.
 - ✔ Hook générique `useLocalStorage` : lecture initiale paresseuse + `try/catch` (JSON invalide, mode privé) ; écriture dans un `useEffect`, pas dans l'updater de `setState`.
 - ✔ `aria-pressed` et libellé accessible ; deux boutons **frères** (pas de `<button>` imbriqué).
 - ✔ Dérivation `visible` calculée au rendu (pas d'état dupliqué, pas d'effet pour filtrer).

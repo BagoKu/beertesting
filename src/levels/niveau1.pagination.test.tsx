@@ -1,8 +1,8 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../App';
-import { jsonResponse, makeBreweries } from '../test/fixtures';
-import { PER_PAGE } from '../api/breweries';
+import { jsonResponse, makeBeers } from '../test/fixtures';
+import { PER_PAGE } from '../api/beers';
 
 const fetchMock = vi.fn();
 const urlOf = (call: unknown[]) => new URL(call[0] as string);
@@ -15,10 +15,10 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe('Niveau 1 – pagination', () => {
   it('pagination : passe à la page suivante', async () => {
-    fetchMock.mockResolvedValue(jsonResponse(makeBreweries(PER_PAGE)));
+    fetchMock.mockResolvedValue(jsonResponse(makeBeers(PER_PAGE)));
     const user = userEvent.setup();
     render(<App />);
-    await screen.findByText('Brewery 1');
+    await screen.findByText('Beer 1');
     expect(screen.getByRole('button', { name: 'Précédent' })).toBeDisabled();
 
     await user.click(screen.getByRole('button', { name: 'Suivant' }));
@@ -28,9 +28,9 @@ describe('Niveau 1 – pagination', () => {
     );
   });
   it('désactive "Suivant" sur la dernière page', async () => {
-    fetchMock.mockResolvedValue(jsonResponse(makeBreweries(2)));
+    fetchMock.mockResolvedValue(jsonResponse(makeBeers(2)));
     render(<App />);
-    await screen.findByText('Brewery 1');
+    await screen.findByText('Beer 1');
     expect(screen.getByRole('button', { name: 'Suivant' })).toBeDisabled();
   });
 });

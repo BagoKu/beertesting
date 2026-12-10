@@ -1,27 +1,31 @@
 interface Props {
   value: string;
   onChange: (value: string) => void;
-  type: string;
-  onTypeChange: (type: string) => void;
+  strength: string;
+  onStrengthChange: (strength: string) => void;
 }
 
-const TYPES = ['micro', 'nano', 'regional', 'brewpub', 'large', 'planning', 'bar', 'contract', 'proprietor', 'closed'];
+export const STRENGTHS = [
+  { value: 'light', label: 'Légères (< 5 %)' },
+  { value: 'medium', label: 'Moyennes (5 – 7 %)' },
+  { value: 'strong', label: 'Fortes (> 7 %)' },
+];
 
-export function SearchBar({ value, onChange, type, onTypeChange }: Props) {
+export function SearchBar({ value, onChange, strength, onStrengthChange }: Props) {
   return (
     <form className="search" role="search" onSubmit={(e) => e.preventDefault()}>
       <input
         type="search"
-        aria-label="Rechercher une brasserie"
-        placeholder="Rechercher une brasserie (ex : dog, stone…)"
+        aria-label="Rechercher une bière"
+        placeholder="Rechercher une bière (ex : punk, stout…)"
         value={value}
         onChange={(e) => onChange(e.target.value)}
       />
-      <select aria-label="Type de brasserie" value={type} onChange={(e) => onTypeChange(e.target.value)}>
-        <option value="">Tous les types</option>
-        {TYPES.map((t) => (
-          <option key={t} value={t}>
-            {t}
+      <select aria-label="Force" value={strength} onChange={(e) => onStrengthChange(e.target.value)}>
+        <option value="">Toutes les forces</option>
+        {STRENGTHS.map((s) => (
+          <option key={s.value} value={s.value}>
+            {s.label}
           </option>
         ))}
       </select>

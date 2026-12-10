@@ -1,34 +1,34 @@
 import { useEffect, useState } from 'react';
-import { BreweryDetail } from './components/BreweryDetail';
-import { BreweryList } from './components/BreweryList';
+import { BeerDetail } from './components/BeerDetail';
+import { BeerList } from './components/BeerList';
 import { Pagination } from './components/Pagination';
 import { SearchBar } from './components/SearchBar';
-import { useBreweries } from './hooks/useBreweries';
+import { useBeers } from './hooks/useBeers';
 import { useDebounce } from './hooks/useDebounce';
 import { useFavorites } from './hooks/useFavorites';
 
 export default function App() {
   const [input, setInput] = useState('');
-  const [type, setType] = useState('');
+  const [strength, setStrength] = useState('');
   const [page, setPage] = useState(1);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<number | null>(null);
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const { isFavorite, toggle } = useFavorites();
 
   const query = useDebounce(input, 400);
-  const { breweries, loading, error, hasNextPage } = useBreweries(query, page, type);
+  const { beers, loading, error, hasNextPage } = useBeers(query, page, strength);
 
-  const visible = favoritesOnly ? breweries.filter((b) => isFavorite(b.id)) : breweries;
+  const visible = favoritesOnly ? beers.filter((b) => isFavorite(b.id)) : beers;
 
   // Nouvelle recherche ou nouveau filtre : retour à la page 1.
   useEffect(() => {
     setPage(1);
-  }, [query, type]);
+  }, [query, strength]);
 
   return (
     <main className="app">
       <h1>🍺 Beer Finder</h1>
-      <SearchBar value={input} onChange={setInput} type={type} onTypeChange={setType} />
+      <SearchBar value={input} onChange={setInput} strength={strength} onStrengthChange={setStrength} />
 
       <label>
         <input type="checkbox" checked={favoritesOnly} onChange={(e) => setFavoritesOnly(e.target.checked)} />{' '}
@@ -38,11 +38,11 @@ export default function App() {
       {loading && <p role="status">Chargement…</p>}
       {error && <p role="alert">{error}</p>}
       {!loading && !error && (
-        <BreweryList breweries={visible} onSelect={setSelectedId} isFavorite={isFavorite} onToggleFavorite={toggle} />
+        <BeerList beers={visible} onSelect={setSelectedId} isFavorite={isFavorite} onToggleFavorite={toggle} />
       )}
 
       <Pagination page={page} hasNextPage={hasNextPage} onPageChange={setPage} />
-      {selectedId && <BreweryDetail id={selectedId} onClose={() => setSelectedId(null)} />}
+      {selectedId && <BeerDetail id={selectedId} onClose={() => setSelectedId(null)} />}
     </main>
   );
 }
