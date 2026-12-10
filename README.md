@@ -17,8 +17,10 @@ Application React + TypeScript (Vite) de recherche de brasseries, branchée sur 
 | `exercice/custom-hook` | Extraire la logique de `App` dans un custom hook |
 | `exercice/ecrire-tests` | Écrire les tests de l'application |
 | `exercice/filtre-type` | Ajouter le filtre par type de brasserie |
+| `exercice/candidat-niveaux` | **Exercice à 3 niveaux à remettre au candidat** (pagination, recherche fiable, favoris), historique git sans solution |
+| `interviewer/niveaux` | Solution complète + `GRILLE.md` d'évaluation (**confidentiel**) |
 
-Chaque branche contient un `EXERCICE.md` (énoncé, critères d'évaluation) et un README minimal à donner au candidat.
+Chaque branche `exercice/*` (hors `candidat-niveaux`) contient un `EXERCICE.md` (énoncé, critères d'évaluation) et un README minimal à donner au candidat.
 **Retirez `EXERCICE.md` si vous ne voulez pas montrer les critères au candidat.**
 
 ## Lancer le projet
