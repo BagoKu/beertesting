@@ -9,8 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:p1": "vitest run src/palier1",
-    "test:p2": "vitest run src/palier2",
+    "test:p1": "vitest run src/steps/palier1",
+    "test:p2": "vitest run src/steps/palier2",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
