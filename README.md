@@ -17,7 +17,6 @@ Application React + TypeScript (Vite) de recherche de bières, branchée sur la
 | `interviewer/liste-detail` | Solution + `GRILLE.md` de l'exercice liste/détail (**confidentiel**) |
 | `exercice/candidat-niveaux` | **Exercice à 3 niveaux à remettre au candidat** (pagination, recherche fiable, favoris). Un seul commit, sans solution |
 | `interviewer/niveaux` | Solution + `GRILLE.md` de l'exercice à niveaux (**confidentiel**) |
-| `exercice/debounce`, `pagination`, `bug-race-condition`, `custom-hook`, `ecrire-tests`, `filtre-type` | Anciens exercices ciblés : **encore sur l'API de brasseries, à migrer** |
 
 Ne remettez jamais le dépôt entier à un candidat : donnez-lui un zip ou un fork de la seule branche candidat.
 
@@ -30,18 +29,32 @@ npm test         # vitest (fetch mocké, aucun appel réseau réel)
 npm run build
 ```
 
-## Structure
+## Architecture
+
+Découpage par fonctionnalité, en couches claires (la dépendance va toujours vers le bas) :
 
 ```
 src/
-  api/        client Punk API (fetchBeers, fetchBeer, beerImageUrl)
-  hooks/      useDebounce, useBeers, useBeer
-  components/ SearchBar, BeerList, BeerCard, Pagination, BeerDetail
-  test/       fixtures
+  app/                    shell de l'application : routes, layout, styles
+  shared/                 code réutilisable, sans connaissance du métier
+    api/httpClient.ts       getJson + ApiError
+    hooks/                  useDebounce, useAsyncData (chargement + annulation)
+    ui/                     AsyncView (chargement/erreur/vide), Pagination
+  features/beers/
+    domain/                 modèle Beer + règles métier (formatAbv, force → bornes ABV)
+    api/                    DTO de l'API, mapper DTO → Beer, fetchBeers / fetchBeer
+    hooks/                  useBeerList, useBeer, useBeerSearch (état de recherche)
+    components/             composants purs : BeerCard, BeerGrid, BeerImage, SearchBar, BeerDetailView
+    pages/                  BeerListPage, BeerDetailPage : assemblent hooks + composants
+  test/                   fixtures et helpers de test
 ```
+
+Principes : l'UI ne connaît que le modèle métier (`Beer`), jamais le format de l'API ; les composants sont
+purs et pilotés par leurs props ; la logique (chargement, recherche, pagination) vit dans des custom hooks ;
+les pages ne font qu'assembler.
 
 ## Notes API
 
 - La liste renvoie un tableau de bières, sans total : `hasNextPage` = la page est pleine.
 - `per_page` : entre 10 et 80.
-- `image` est un nom de fichier (`001.png`, `keg.png`), à passer à `beerImageUrl`.
+- `image` est un nom de fichier (`001.png`, `keg.png`) : le mapper construit l'URL `<base>/images/<fichier>`. Non vérifié en réel ; l'UI affiche un repli 🍺 si l'image est absente ou ne se charge pas.

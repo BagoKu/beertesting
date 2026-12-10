@@ -9,14 +9,15 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:n1": "vitest run src/levels/niveau1",
-    "test:n2": "vitest run src/levels/niveau2",
-    "test:n3": "vitest run src/levels/niveau3",
+    "test:n1": "vitest run src/steps/niveau1",
+    "test:n2": "vitest run src/steps/niveau2",
+    "test:n3": "vitest run src/steps/niveau3",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^6.6.3",

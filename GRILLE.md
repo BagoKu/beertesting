@@ -1,62 +1,58 @@
 # Grille d'évaluation intervieweur — Beer Finder à niveaux
 
-⚠️ **Document confidentiel : ne jamais le remettre au candidat.**
-Branche candidat : `exercice/candidat-niveaux` (historique propre, sans solution).
-Cette branche (`interviewer/niveaux`) contient la solution complète et les tests : `npm test` doit passer (21 tests).
-Remettre au candidat un **zip / fork de la seule branche candidat**, pas le dépôt entier (`main` et les autres branches contiennent des solutions).
+⚠️ **Confidentiel : ne jamais remettre au candidat.**
+Branche candidat : `exercice/candidat-niveaux` (un seul commit, sans solution). Cette branche (`interviewer/niveaux`) contient la solution : `npm test` doit passer (73 tests).
+Remettre au candidat un **zip / fork de la seule branche candidat**, jamais le dépôt entier.
+
+## Principe
+
+Chaque niveau se déroule en **étapes** (tests « baby steps ») : un comportement à la fois, du plus simple au plus complet.
+Le candidat lance `npm run test:nX` ; vous pouvez le laisser avancer étape par étape avec `npm run test:nX -- -t "Étape 2"`.
+Le projet suit une architecture par fonctionnalité (`app / shared / features/<x>/{domain,api,hooks,components,pages}`) : observer si le candidat la **respecte** (composants purs, logique dans les hooks, pages qui assemblent).
 
 ## Profils visés
 
 | Profil | Attendu |
 |---|---|
-| Junior | Niveau 1 terminé seul, niveau 2 entamé avec aide |
+| Junior | Niveau 1 terminé seul, niveau 2 (étapes 1-3) avec un peu d'aide |
 | Intermédiaire | Niveaux 1 et 2 terminés, explication correcte de la race condition |
-| Senior | Niveaux 1 à 3, architecture propre, questions de discussion maîtrisées |
+| Senior | Niveaux 1 à 3, respect de l'architecture, questions de discussion maîtrisées |
 
-## Niveau 1 — Pagination (15 min) — `npm run test:n1`
+## Niveau 1 — Pagination (≈ 15 min) — `npm run test:n1`
+Solution : `src/shared/ui/Pagination.tsx`.
+- ✔ Composant pur, aucun état interne, `type="button"`, `<nav aria-label="Pagination">`, boutons désactivés selon `page` / `hasNextPage`.
+- ✖ Alertes : état local dupliqué de `page`, calcul de la page suivante dans le parent, boutons sans `type`.
+- Relances : l'API ne donne pas de total, comment sait-on qu'il y a une page suivante ? (`useBeerList` : page pleine). Pourquoi « revenir en page 1 » quand on filtre est géré dans `useBeerSearch` plutôt que dans un effet ?
 
-Solution : `src/components/Pagination.tsx`.
-- ✔ Composant contrôlé, aucun état interne, `type="button"`, `<nav aria-label>`.
-- ✔ `disabled` correct sur Précédent / Suivant.
-- ✖ Alerte : état dupliqué (`useState(page)` local), logique dans `App`.
-- Relance : l'API ne donne pas de total, comment sait-on qu'il y a une page suivante ? (`useBeers` : page pleine.) Et si le dernier lot fait exactement `PER_PAGE` ?
+## Niveau 2 — Recherche fiable (≈ 25 min) — `npm run test:n2`
+**Étapes 1-3 : `useDebounce`** — `src/shared/hooks/useDebounce.ts`.
+- ✔ `useState` + `useEffect` + `setTimeout`, **cleanup** `clearTimeout`, deps `[value, delay]`.
+- ✖ Alertes : pas de cleanup (test « aucun timer après démontage »), `setTimeout` dans le rendu, debouncer l'état de l'input lui-même (champ qui rame).
+- Relances : debounce vs throttle ? pourquoi le cleanup ? et si `delay` change ?
 
-## Niveau 2 — Recherche fiable (25 min) — `npm run test:n2`
-
-**2a. `useDebounce`** — solution : `src/hooks/useDebounce.ts`.
-- ✔ `useState` + `useEffect` + `setTimeout`, cleanup `clearTimeout`, deps `[value, delay]`.
-- ✖ Alertes : pas de cleanup, `setTimeout` dans le corps du composant, debounce de l'état d'entrée lui-même (l'input devient laggy).
-- Relances : debounce vs throttle ? pourquoi le cleanup ? fake timers pour tester ?
-
-**2b. Race condition** — solution : `AbortController` dans `src/hooks/useBeers.ts`.
+**Étape 4 : race condition** — `src/shared/hooks/useAsyncData.ts`.
 - Cause attendue : les réponses arrivent dans le désordre, la dernière arrivée écrase l'état.
-- ✔ `AbortController` + cleanup, ignorer `AbortError` dans le `catch`. ✔ Flag `ignore` accepté.
-- ✖ Alertes : ajouter un `setTimeout` « pour être sûr », corriger côté UI (désactiver l'input).
-- Bonus : mentionner React Query / SWR, StrictMode (double effet en dev).
-- Le candidat explique-t-il **avant** de coder ? (critère de la consigne)
+- ✔ `AbortController` + `abort()` dans le cleanup, ignorer l'`AbortError` ; ✔ flag `ignore` accepté.
+- ✖ Alertes : ajouter un délai « pour être sûr », corriger dans l'UI (désactiver l'input).
+- Le candidat explique-t-il **avant** de coder ? Relances : StrictMode (double effet en dev) ? React Query / SWR ?
 
-## Niveau 3 — Favoris (30 min) — `npm run test:n3`
-
-Solution : `useLocalStorage`, `useFavorites`, `BeerCard`, `BeerList`, `App`.
-- ✔ Hook générique `useLocalStorage` : lecture initiale paresseuse + `try/catch` (JSON invalide, mode privé) ; écriture dans un `useEffect`, pas dans l'updater de `setState`.
-- ✔ `aria-pressed` et libellé accessible ; deux boutons **frères** (pas de `<button>` imbriqué).
-- ✔ Dérivation `visible` calculée au rendu (pas d'état dupliqué, pas d'effet pour filtrer).
-- ✖ Alertes : `JSON.parse` non protégé, favoris stockés comme objets complets sans raison, état dupliqué, `<button>` dans `<button>`.
-- Discussion :
-  - 10 000 favoris → tableau + `includes` en O(n) : passer à `Set`, lecture/écriture groupées, pagination, voire IndexedDB.
-  - Deux onglets → évènement `storage`, `useSyncExternalStore`.
-  - Stockage serveur → optimistic update, gestion d'erreur / rollback, identité utilisateur.
-- Piège volontaire : un « Favoris uniquement » ne filtre que la page chargée ; un senior doit le signaler (il faudrait charger les favoris par id).
+## Niveau 3 — Favoris (≈ 30 min) — `npm run test:n3`
+Solution : `shared/hooks/useLocalStorage.ts`, `features/favorites/{hooks,components}`, `BeerListPage.tsx`.
+- ✔ Découpage guidé par les étapes : composant pur (`FavoriteButton`) → hook générique (`useLocalStorage`) → hook métier (`useFavorites`) → intégration en page.
+- ✔ `useLocalStorage` : lecture initiale paresseuse + `try/catch` (JSON invalide, stockage indisponible) ; écriture dans un `useEffect`, **pas** dans l'updater de `setState` (qui doit rester pur).
+- ✔ `aria-pressed` + libellé accessible ; « Favoris uniquement » **dérivé au rendu** (pas d'état dupliqué, pas d'effet pour filtrer).
+- ✖ Alertes : `JSON.parse` non protégé, favoris stockés comme objets complets, `<button>` imbriqués, logique de favoris dans la page plutôt que dans un hook.
+- Discussion : 10 000 favoris (`Set`, IndexedDB) ; deux onglets (évènement `storage`, `useSyncExternalStore`) ; stockage serveur (optimistic update, rollback).
+- Piège volontaire : « Favoris uniquement » ne filtre que la page chargée ; un senior doit le signaler.
 
 ## Notation suggérée (/20)
-
 | Critère | Points |
 |---|---|
 | Niveau 1 | 4 |
 | Niveau 2 (code) | 5 |
-| Niveau 2 (explication de la cause) | 3 |
+| Niveau 2 (explication de la race condition) | 3 |
 | Niveau 3 | 4 |
+| Respect de l'architecture, qualité du code, a11y | 2 |
 | Communication, usage de la doc, débogage | 2 |
-| Qualité du code / a11y | 2 |
 
-Repères : < 8 junior en difficulté, 8–12 junior solide, 12–16 intermédiaire, > 16 senior.
+Repères : < 8 en difficulté, 8–12 junior solide, 12–16 intermédiaire, > 16 senior.
