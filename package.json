@@ -9,6 +9,9 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:n1": "vitest run src/levels/niveau1",
+    "test:n2": "vitest run src/levels/niveau2",
+    "test:n3": "vitest run src/levels/niveau3",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
